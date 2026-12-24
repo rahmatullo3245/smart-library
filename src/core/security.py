@@ -1,8 +1,10 @@
 from passlib.context import CryptContext
 
 
+# PBKDF2 works without an optional native backend; bcrypt remains readable for
+# existing hashes if its backend is installed in the deployment.
 pwd_context = CryptContext(
-    schemes=["bcrypt"],
+    schemes=["pbkdf2_sha256", "bcrypt"],
     deprecated="auto",
 )
 

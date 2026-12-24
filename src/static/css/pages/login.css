@@ -1,0 +1,22 @@
+:root { font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif; color: #182238; background: #f6f7fa; font-synthesis: none; }
+* { box-sizing: border-box; }
+body { display: grid; min-height: 100vh; place-items: center; margin: 0; padding: 24px; background: #f6f7fa; }
+.login-card { position: relative; width: min(100%, 430px); padding: 40px; border: 1px solid #e2e5ec; border-radius: 16px; background: #fff; box-shadow: 0 12px 36px #1822380c; }
+.login-brand { display: flex; align-items: center; gap: 12px; margin: 4px 0 30px; color: #182238; text-decoration: none; }
+.login-brand-icon { display: grid; width: 42px; height: 42px; place-items: center; border: 1px solid #dedeee; border-radius: 11px; background: #eeeeFA; color: #4d4da7; }
+.login-brand-icon svg { width: 23px; height: 23px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.login-brand strong, .login-brand small { display: block; }
+.login-brand strong { font-size: 16px; }
+.login-brand small { margin-top: 3px; color: #818b9d; font-size: 11px; }
+.login-card h1 { margin: 0; font-size: 23px; letter-spacing: -.03em; }
+.login-subtitle { margin: 6px 0 22px; color: #6e788b; font-size: 13px; }
+.login-card form label { display: block; margin: 15px 0 7px; color: #384258; font-size: 12px; font-weight: 600; }
+.login-card form input { width: 100%; min-height: 43px; padding: 10px 12px; border: 1px solid #dfe3eb; border-radius: 8px; outline: none; font: inherit; font-size: 13px; }
+.login-card form input:focus { border-color: #7774c4; box-shadow: 0 0 0 3px #7774c41c; }
+.login-card form input::placeholder { color: #9aa2b1; }
+.login-submit { width: 100%; min-height: 43px; margin-top: 22px; border: 1px solid #4d4da7; border-radius: 8px; background: #4d4da7; color: white; font: inherit; font-size: 13px; font-weight: 650; cursor: pointer; }
+.login-submit:hover { background: #38397f; }
+.login-submit:disabled { opacity: .65; cursor: wait; }
+.login-message { min-height: 20px; margin: 11px 0 0; color: #b33b45; font-size: 12px; }
+.institution-note { margin: 24px 0 0; padding-top: 16px; border-top: 1px solid #eceef3; color: #8b94a5; text-align: center; font-size: 11px; }
+@media (max-width: 480px) { .login-card { padding: 28px 23px; } }

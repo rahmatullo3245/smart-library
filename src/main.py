@@ -2,8 +2,7 @@ import logging
 import os
 
 from fastapi import FastAPI, Request
-from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import HTMLResponse
+from fastapi.responses import HTMLResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 from sqladmin import Admin
@@ -19,10 +18,7 @@ from src.admin.views import (
     AdminUserAdmin,
 )
 
-from src.api.auth import (
-    router as auth_router,
-    api_router as auth_api_router,
-)
+from src.api.auth import router as auth_router
 
 from src.db.models import (
     User,
@@ -32,8 +28,13 @@ from src.db.models import (
     BookChunk,
 )
 
-from src.db.postgres import sync_engine
+from src.db.postgres import AsyncSessionLocal, sync_engine
 from src.api.chat import router as chat_router
+from src.api.quiz import router as quiz_router
+from src.api.roadmap import router as roadmap_router
+from src.api.statistics import router as statistics_router
+from src.core.config import settings
+from sqlalchemy import select
 
 logging.basicConfig(level=logging.INFO)
 
@@ -41,7 +42,9 @@ logging.basicConfig(level=logging.INFO)
 # FastAPI application
 # --------------------------------------------------
 
-SECRET_KEY = "my_super_secret_key_123"
+SESSION_SECRET_KEY = settings.SESSION_SECRET_KEY
+if len(SESSION_SECRET_KEY) < 32:
+    raise RuntimeError("SESSION_SECRET_KEY .env faylida kamida 32 belgidan iborat bo‘lishi kerak")
 
 app = FastAPI()
 
@@ -49,26 +52,11 @@ app = FastAPI()
 # API routers
 # --------------------------------------------------
 
-# SSO autentifikatsiyasi: /auth/...
 app.include_router(auth_router)
-
-# Token tekshirish va PostgreSQL foydalanuvchi sinxronlash:
-# POST /api/verify-token
-app.include_router(auth_api_router)
-
 app.include_router(chat_router)
-
-# --------------------------------------------------
-# CORS middleware
-# --------------------------------------------------
-
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=["*"],
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
-)
+app.include_router(quiz_router)
+app.include_router(roadmap_router)
+app.include_router(statistics_router)
 
 # --------------------------------------------------
 # Session middleware
@@ -78,11 +66,11 @@ app.add_middleware(
 
 app.add_middleware(
     SessionMiddleware,
-    secret_key=SECRET_KEY,
-    session_cookie="admin_session",
+    secret_key=SESSION_SECRET_KEY,
+    session_cookie="library_session",
     max_age=60 * 60 * 8,
     same_site="lax",
-    https_only=False,
+    https_only=os.getenv("COOKIE_HTTPS_ONLY", "false").lower() == "true",
 )
 
 # --------------------------------------------------
@@ -105,44 +93,64 @@ templates = Jinja2Templates(
 # Page routes
 # --------------------------------------------------
 
+async def protected_page(request: Request, template_name: str, context: dict | None = None):
+    user_id = request.session.get("user_id")
+    if user_id is None:
+        return RedirectResponse("/login", status_code=303)
+
+    async with AsyncSessionLocal() as session:
+        result = await session.execute(
+            select(User.id).where(User.id == user_id, User.is_active.is_(True))
+        )
+        if result.scalar_one_or_none() is None:
+            request.session.clear()
+            return RedirectResponse("/login", status_code=303)
+
+    return templates.TemplateResponse(
+        template_name,
+        {"request": request, **(context or {})},
+    )
+
+
 @app.get("/", response_class=HTMLResponse)
 async def index(request: Request):
-    return templates.TemplateResponse(
-        "index.html",
-        {"request": request},
-    )
+    return await protected_page(request, "index.html")
+
+
+@app.get("/login", response_class=HTMLResponse)
+async def login_page(request: Request):
+    if request.session.get("user_id"):
+        async with AsyncSessionLocal() as session:
+            result = await session.execute(
+                select(User.id).where(
+                    User.id == request.session["user_id"],
+                    User.is_active.is_(True),
+                )
+            )
+            if result.scalar_one_or_none() is not None:
+                return RedirectResponse("/", status_code=303)
+            request.session.clear()
+    return templates.TemplateResponse("login.html", {"request": request})
 
 
 @app.get("/chat", response_class=HTMLResponse)
 async def chat_page(request: Request):
-    return templates.TemplateResponse(
-        "chat.html",
-        {"request": request},
-    )
+    return await protected_page(request, "chat.html")
 
 
 @app.get("/quiz", response_class=HTMLResponse)
 async def quiz_page(request: Request):
-    return templates.TemplateResponse(
-        "quiz.html",
-        {"request": request},
-    )
+    return await protected_page(request, "quiz.html")
 
 
 @app.get("/roadmap", response_class=HTMLResponse)
 async def roadmap_page(request: Request):
-    return templates.TemplateResponse(
-        "roadmap.html",
-        {"request": request},
-    )
+    return await protected_page(request, "roadmap.html")
 
 
 @app.get("/statistics", response_class=HTMLResponse)
 async def statistics_page(request: Request):
-    return templates.TemplateResponse(
-        "statistics.html",
-        {"request": request},
-    )
+    return await protected_page(request, "statistics.html")
 
 
 # --------------------------------------------------
@@ -151,7 +159,7 @@ async def statistics_page(request: Request):
 # --------------------------------------------------
 
 authentication_backend = AdminAuth(
-    secret_key=SECRET_KEY,
+    secret_key=SESSION_SECRET_KEY,
 )
 
 admin = Admin(

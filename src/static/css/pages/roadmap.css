@@ -1,0 +1,812 @@
+.roadmap-page {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+
+/* Hero */
+
+.roadmap-hero {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 30px;
+
+    padding: 32px;
+
+    margin-bottom: 24px;
+
+    border-radius: 20px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #eef2ff 0%,
+            #f5f3ff 100%
+        );
+
+    border: 1px solid #e0e7ff;
+}
+
+.hero-badge {
+    display: inline-flex;
+    align-items: center;
+
+    padding: 6px 12px;
+
+    margin-bottom: 12px;
+
+    border-radius: 20px;
+
+    background: #ffffff;
+
+    color: #6366f1;
+
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.roadmap-hero h2 {
+    margin: 0 0 10px;
+
+    color: #0f172a;
+
+    font-size: 28px;
+}
+
+.roadmap-hero p {
+    max-width: 650px;
+
+    margin: 0;
+
+    color: #64748b;
+
+    line-height: 1.6;
+}
+
+.roadmap-hero-icon {
+    width: 90px;
+    height: 90px;
+
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 24px;
+
+    background: #ffffff;
+
+    font-size: 46px;
+
+    box-shadow: 0 8px 25px rgba(99, 102, 241, 0.12);
+}
+
+
+/* Cards */
+
+.roadmap-card {
+    padding: 26px;
+
+    margin-bottom: 22px;
+
+    background: #ffffff;
+
+    border: 1px solid #e2e8f0;
+
+    border-radius: 16px;
+
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+}
+
+.card-heading {
+    display: flex;
+    align-items: center;
+
+    gap: 14px;
+
+    margin-bottom: 22px;
+}
+
+.card-icon {
+    width: 46px;
+    height: 46px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 12px;
+
+    font-size: 22px;
+}
+
+.card-icon.purple {
+    background: #f3e8ff;
+}
+
+.card-icon.blue {
+    background: #dbeafe;
+}
+
+.card-icon.green {
+    background: #d1fae5;
+}
+
+.card-heading h3 {
+    margin: 0 0 4px;
+
+    color: #0f172a;
+
+    font-size: 18px;
+}
+
+.card-heading p {
+    margin: 0;
+
+    color: #64748b;
+
+    font-size: 14px;
+}
+
+
+/* Goal */
+
+.goal-input-wrapper label {
+    display: block;
+
+    margin-bottom: 8px;
+
+    color: #475569;
+
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.goal-input {
+    width: 100%;
+
+    padding: 15px 16px;
+
+    resize: vertical;
+
+    border: 1px solid #cbd5e1;
+
+    border-radius: 12px;
+
+    outline: none;
+
+    color: #0f172a;
+
+    font-family: inherit;
+
+    font-size: 15px;
+
+    line-height: 1.5;
+
+    transition: border-color 0.2s, box-shadow 0.2s;
+
+    box-sizing: border-box;
+}
+
+.goal-input:focus {
+    border-color: #6366f1;
+
+    box-shadow:
+        0 0 0 3px rgba(99, 102, 241, 0.12);
+}
+
+.goal-input::placeholder {
+    color: #94a3b8;
+}
+
+.input-footer {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 15px;
+
+    margin-top: 10px;
+}
+
+#goal-counter {
+    color: #94a3b8;
+
+    font-size: 12px;
+}
+
+.primary-btn {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    padding: 11px 18px;
+
+    border: none;
+
+    border-radius: 10px;
+
+    background: #6366f1;
+
+    color: #ffffff;
+
+    font-family: inherit;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+.primary-btn:hover {
+    background: #4f46e5;
+
+    transform: translateY(-1px);
+}
+
+.primary-btn:disabled {
+    background: #cbd5e1;
+
+    cursor: not-allowed;
+
+    transform: none;
+}
+
+
+/* Suggestions */
+
+.suggestion-grid {
+    display: grid;
+
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 12px;
+}
+
+.suggestion-item {
+    display: grid;
+
+    grid-template-columns: auto 1fr auto;
+
+    align-items: center;
+
+    gap: 12px;
+
+    width: 100%;
+
+    padding: 15px;
+
+    text-align: left;
+
+    background: #f8fafc;
+
+    border: 1px solid #e2e8f0;
+
+    border-radius: 12px;
+
+    cursor: pointer;
+
+    font-family: inherit;
+
+    transition: 0.2s;
+}
+
+.suggestion-item:hover {
+    background: #eef2ff;
+
+    border-color: #c7d2fe;
+
+    transform: translateY(-1px);
+}
+
+.suggestion-icon {
+    width: 40px;
+    height: 40px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 10px;
+
+    background: #ffffff;
+
+    font-size: 20px;
+}
+
+.suggestion-item strong {
+    display: block;
+
+    color: #0f172a;
+
+    font-size: 14px;
+}
+
+.suggestion-item small {
+    display: block;
+
+    margin-top: 3px;
+
+    color: #64748b;
+
+    font-size: 12px;
+}
+
+.suggestion-arrow {
+    color: #94a3b8;
+
+    font-size: 20px;
+}
+
+
+/* Generated roadmap */
+
+.generated-roadmap {
+    overflow: hidden;
+    display: none;
+}
+
+.roadmap-result-header {
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    gap: 20px;
+
+    padding-bottom: 24px;
+
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.result-label {
+    margin-bottom: 7px;
+
+    color: #6366f1;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.roadmap-result-header h3 {
+    margin: 0 0 6px;
+
+    color: #0f172a;
+
+    font-size: 22px;
+}
+
+.roadmap-result-header p {
+    margin: 0;
+
+    color: #64748b;
+
+    font-size: 14px;
+}
+
+.roadmap-progress {
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    gap: 5px;
+}
+
+.progress-circle {
+    width: 70px;
+    height: 70px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background:
+        conic-gradient(
+            #6366f1 0deg,
+            #e2e8f0 0deg
+        );
+}
+
+.progress-circle::before {
+    content: "";
+
+    position: absolute;
+
+    width: 58px;
+    height: 58px;
+
+    border-radius: 50%;
+
+    background: #ffffff;
+}
+
+.progress-circle span {
+    position: relative;
+
+    z-index: 1;
+
+    color: #6366f1;
+
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.roadmap-progress small {
+    color: #94a3b8;
+
+    font-size: 11px;
+}
+
+
+/* Timeline */
+
+.roadmap-timeline {
+    position: relative;
+
+    padding-top: 25px;
+}
+
+.roadmap-timeline::before {
+    content: "";
+
+    position: absolute;
+
+    left: 18px;
+    top: 30px;
+    bottom: 30px;
+
+    width: 2px;
+
+    background: #e2e8f0;
+}
+
+.timeline-item {
+    position: relative;
+
+    display: flex;
+
+    gap: 20px;
+
+    padding-bottom: 28px;
+}
+
+.timeline-item:last-child {
+    padding-bottom: 0;
+}
+
+.timeline-marker {
+    position: relative;
+
+    z-index: 2;
+
+    width: 38px;
+    height: 38px;
+
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: #f1f5f9;
+
+    border: 3px solid #ffffff;
+
+    box-shadow: 0 0 0 1px #e2e8f0;
+
+    color: #64748b;
+
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.timeline-item.completed .timeline-marker {
+    background: #10b981;
+
+    color: #ffffff;
+
+    box-shadow: 0 0 0 1px #10b981;
+}
+
+.timeline-item.active .timeline-marker {
+    background: #6366f1;
+
+    color: #ffffff;
+
+    box-shadow:
+        0 0 0 1px #6366f1,
+        0 0 0 5px rgba(99, 102, 241, 0.1);
+}
+
+.timeline-content {
+    flex: 1;
+
+    padding: 3px 0;
+}
+
+.timeline-top {
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    flex-wrap: wrap;
+
+    margin-bottom: 7px;
+}
+
+.week-badge {
+    display: inline-flex;
+
+    padding: 4px 9px;
+
+    border-radius: 6px;
+
+    background: #f1f5f9;
+
+    color: #475569;
+
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.status-badge {
+    display: inline-flex;
+
+    padding: 4px 9px;
+
+    border-radius: 6px;
+
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.status-badge.completed {
+    background: #d1fae5;
+
+    color: #047857;
+}
+
+.status-badge.current {
+    background: #eef2ff;
+
+    color: #4f46e5;
+}
+
+.status-badge.locked {
+    background: #f1f5f9;
+
+    color: #64748b;
+}
+
+.timeline-content h4 {
+    margin: 0 0 6px;
+
+    color: #0f172a;
+
+    font-size: 17px;
+}
+
+.timeline-content p {
+    max-width: 700px;
+
+    margin: 0 0 12px;
+
+    color: #64748b;
+
+    font-size: 14px;
+
+    line-height: 1.6;
+}
+
+.timeline-books {
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 7px;
+}
+
+.book-chip {
+    display: inline-flex;
+
+    align-items: center;
+
+    padding: 6px 9px;
+
+    border-radius: 7px;
+
+    background: #f8fafc;
+
+    border: 1px solid #e2e8f0;
+
+    color: #475569;
+
+    font-size: 12px;
+}
+
+.continue-btn {
+    margin-top: 13px;
+
+    padding: 9px 14px;
+
+    border: 1px solid #c7d2fe;
+
+    border-radius: 9px;
+
+    background: #eef2ff;
+
+    color: #4f46e5;
+
+    font-family: inherit;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+.continue-btn:hover {
+    background: #e0e7ff;
+}
+
+
+/* AI process */
+
+.ai-process-grid {
+    display: grid;
+
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 14px;
+}
+
+.process-step {
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: 12px;
+
+    padding: 16px;
+
+    border-radius: 12px;
+
+    background: #f8fafc;
+
+    border: 1px solid #e2e8f0;
+}
+
+.process-number {
+    width: 30px;
+    height: 30px;
+
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: #eef2ff;
+
+    color: #4f46e5;
+
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.process-step strong {
+    display: block;
+
+    margin-bottom: 4px;
+
+    color: #0f172a;
+
+    font-size: 14px;
+}
+
+.process-step p {
+    margin: 0;
+
+    color: #64748b;
+
+    font-size: 12px;
+
+    line-height: 1.5;
+}
+
+
+/* Responsive */
+
+@media (max-width: 768px) {
+
+    .roadmap-hero {
+        padding: 24px;
+    }
+
+    .roadmap-hero-icon {
+        display: none;
+    }
+
+    .roadmap-hero h2 {
+        font-size: 23px;
+    }
+
+    .suggestion-grid,
+    .ai-process-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .roadmap-card {
+        padding: 20px;
+    }
+
+    .roadmap-result-header {
+        align-items: flex-start;
+    }
+
+    .roadmap-timeline::before {
+        left: 17px;
+    }
+
+    .timeline-item {
+        gap: 15px;
+    }
+
+    .input-footer {
+        align-items: flex-end;
+    }
+
+    .primary-btn {
+        white-space: nowrap;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .roadmap-card {
+        padding: 16px;
+    }
+
+    .roadmap-hero {
+        padding: 20px;
+    }
+
+    .input-footer {
+        flex-direction: column;
+
+        align-items: stretch;
+    }
+
+    .primary-btn {
+        width: 100%;
+    }
+
+    .roadmap-result-header h3 {
+        font-size: 18px;
+    }
+
+}

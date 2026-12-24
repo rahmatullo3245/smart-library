@@ -1,167 +1,65 @@
-<!DOCTYPE html>
-<html lang="tg">
+<!doctype html>
+<html lang="tg" data-ui-language="tg">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>{% block title %}Студияи китобхонаи AI{% endblock %}</title>
-
-    <link rel="stylesheet" href="{{ url_for('static', path='css/app.css') }}">
-
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <title>{% block title %}Китобхонаи AI{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='css/app.css') }}?v=20261215.3">
     {% block extra_css %}{% endblock %}
+    <link rel="stylesheet" href="{{ url_for('static', path='css/theme.css') }}?v=20261215.3">
 </head>
-
 <body>
+<svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="icon-book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 0 4 22z"/><path d="M4 5.5v14A2.5 2.5 0 0 1 6.5 17H20M8 7h8M8 11h8"/></symbol>
+    <symbol id="icon-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1z"/></symbol>
+    <symbol id="icon-chat" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8A8.5 8.5 0 0 1 8.7 4a8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/></symbol>
+    <symbol id="icon-map" viewBox="0 0 24 24"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15"/></symbol>
+    <symbol id="icon-chart" viewBox="0 0 24 24"><path d="M4 19V5m0 14h17M8 16v-5m5 5V7m5 9v-8"/></symbol>
+    <symbol id="icon-logout" viewBox="0 0 24 24"><path d="M10 17l5-5-5-5m5 5H3m9-9h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7"/></symbol>
+    <symbol id="icon-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M5 21a7 7 0 0 1 14 0"/></symbol>
+    <symbol id="icon-book-open" viewBox="0 0 24 24"><path d="M12 7v14m0-14C9 4 5 4 2 5v14c3-1 7-1 10 2m0-14c3-3 7-3 10-2v14c-3-1-7-1-10 2"/></symbol>
+    <symbol id="icon-quiz" viewBox="0 0 24 24"><path d="M8 5h12v16H4V5h2m2-2h4v4H8zM8 12h8m-8 4h8"/></symbol>
+    <symbol id="icon-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol>
+</svg>
 
 <div class="app-layout">
-
-    <!-- ================= SIDEBAR ================= -->
-    <aside class="sidebar">
-
-        <div class="brand">
-            <div class="brand-icon">🤖</div>
-
-            <div class="brand-text">
-                <div class="brand-title">Китобхонаи AI</div>
-                <div class="brand-subtitle">Студия</div>
-            </div>
-        </div>
-
-        <div class="sidebar-section">
-
-            <div class="sidebar-label">
-                АСОСӢ
-            </div>
-
-            <a href="/" class="nav-item active">
-                <span class="nav-icon">🏠</span>
-                <span>Саҳифаи асосӣ</span>
-            </a>
-
-            <a href="/chat" class="nav-item">
-                <span class="nav-icon">💬</span>
-                <span>Ёвари AI</span>
-            </a>
-
-            <a href="/quiz" class="nav-item">
-                <span class="nav-icon">📖</span>
-                <span>Китобро хондам</span>
-            </a>
-
-            <a href="/roadmap" class="nav-item">
-                <span class="nav-icon">🗺️</span>
-                <span>Роудмап</span>
-            </a>
-
-        </div>
-
-        <div class="sidebar-section">
-
-            <div class="sidebar-label">ТАҲЛИЛ</div>
-
-            <a href="/statistics" class="nav-item">
-                <span class="nav-icon">📊</span>
-                <span>Омор</span>
-            </a>
-
-        </div>
-
+    <aside class="sidebar" id="app-sidebar">
+        <a class="brand" href="/" aria-label="Kitobxona AI">
+            <span class="brand-icon"><svg class="icon"><use href="#icon-book-open"/></svg></span>
+            <span class="brand-text"><strong class="brand-title">Kitobxona AI</strong><small class="brand-subtitle" data-i18n="brand.subtitle">Universitet kutubxonasi</small></span>
+        </a>
+        <nav class="sidebar-section" aria-label="Main navigation">
+            <span class="sidebar-label" data-i18n="nav.section">АСОСӢ</span>
+            <a href="/" class="nav-item {% if request.url.path == '/' %}active{% endif %}"><svg class="icon"><use href="#icon-home"/></svg><span data-i18n="nav.home">Саҳифаи асосӣ</span></a>
+            <a href="/chat" class="nav-item {% if request.url.path == '/chat' %}active{% endif %}"><svg class="icon"><use href="#icon-chat"/></svg><span data-i18n="nav.chat">Ёвари AI</span></a>
+            <a href="/quiz" class="nav-item {% if request.url.path == '/quiz' %}active{% endif %}"><svg class="icon"><use href="#icon-quiz"/></svg><span data-i18n="nav.quiz">Санҷиши китоб</span></a>
+            <a href="/roadmap" class="nav-item {% if request.url.path == '/roadmap' %}active{% endif %}"><svg class="icon"><use href="#icon-map"/></svg><span data-i18n="nav.roadmap">Роудмап</span></a>
+            <a href="/statistics" class="nav-item {% if request.url.path == '/statistics' %}active{% endif %}"><svg class="icon"><use href="#icon-chart"/></svg><span data-i18n="nav.statistics">Омор</span></a>
+        </nav>
         <div class="sidebar-bottom">
-
-            <div class="sidebar-user">
-
-                <div class="user-avatar">
-                    👤
-                </div>
-
-                <div class="user-details">
-                    <div id="sidebar-user-name">
-                        Донишҷӯ
-                    </div>
-
-                    <div id="sidebar-user-id">
-                        ID: —
-                    </div>
-                </div>
-
-            </div>
-
+            <div class="sidebar-user"><span class="user-avatar"><svg class="icon"><use href="#icon-user"/></svg></span><span class="user-details"><strong id="sidebar-user-name">Донишҷӯ</strong><small id="sidebar-user-id">ID: —</small></span></div>
         </div>
-
     </aside>
 
-
-    <!-- ================= MAIN ================= -->
     <main class="main-content">
-
-        <!-- HEADER -->
         <header class="topbar">
-
             <div class="topbar-left">
-
-                <button class="mobile-menu-btn" id="mobile-menu-btn">
-                    ☰
-                </button>
-
-                <div class="page-title-wrapper">
-                    <h1 class="page-title">
-                        {% block page_title %}
-                            Студияи китобхонаи AI
-                        {% endblock %}
-                    </h1>
-
-                    <p class="page-description">
-                        Ёвари шахсии омӯзишии шумо бо зеҳни сунъӣ
-                    </p>
-                </div>
-
+                <button class="mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="Open menu"><span></span><span></span><span></span></button>
+                <div class="page-title-wrapper"><h1 class="page-title">{% block page_title %}Китобхонаи AI{% endblock %}</h1><p class="page-description" data-i18n="header.description">Ёвари шахсии омӯзишии шумо</p></div>
             </div>
-
             <div class="topbar-right">
-
-                <div class="system-status">
-                    <span class="status-dot"></span>
-                    <span>Низом фаъол аст</span>
-                </div>
-
-                <div class="header-user">
-
-                    <div class="header-avatar">
-                        👤
-                    </div>
-
-                    <div class="header-user-info">
-                        <div id="header-user-name">
-                            Донишҷӯ
-                        </div>
-
-                        <div id="header-user-id">
-                            ID: —
-                        </div>
-                    </div>
-
-                </div>
-
+                <label class="language-control"><span data-i18n="language.label">Забон</span><select id="language-select" aria-label="Interface language"><option value="tg">Тоҷикӣ</option><option value="ru">Русский</option><option value="en">English</option></select></label>
+                <div class="system-status"><span class="status-dot"></span><span data-i18n="header.status">Низом фаъол аст</span></div>
+                <div class="header-user"><span class="header-avatar"><svg class="icon"><use href="#icon-user"/></svg></span><span class="header-user-info"><strong id="header-user-name">Донишҷӯ</strong><small id="header-user-id">ID: —</small></span></div>
+                <form action="/auth/logout" method="post" class="logout-form"><button class="logout-button" type="submit"><svg class="icon"><use href="#icon-logout"/></svg><span data-i18n="nav.logout">Баромадан</span></button></form>
             </div>
-
         </header>
-
-
-        <!-- PAGE CONTENT -->
-        <section class="page-content">
-
-            {% block content %}
-            {% endblock %}
-
-        </section>
-
+        <section class="page-content">{% block content %}{% endblock %}</section>
     </main>
-
 </div>
-
-<script src="{{ url_for('static', path='js/app.js') }}"></script>
-
+<script src="{{ url_for('static', path='js/i18n.js') }}?v=20261215.3"></script>
+<script src="{{ url_for('static', path='js/app.js') }}?v=20261215.3"></script>
 {% block extra_js %}{% endblock %}
-
 </body>
 </html>

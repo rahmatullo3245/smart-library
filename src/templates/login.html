@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="tg" data-ui-language="tg">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <title>Воридшавӣ — Китобхонаи AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='css/pages/login.css') }}?v=20261216.1">
+</head>
+<body>
+    <main class="login-card">
+        <a class="login-brand" href="/" aria-label="Kitobxona AI">
+            <span class="login-brand-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 7v14m0-14C9 4 5 4 2 5v14c3-1 7-1 10 2m0-14c3-3 7-3 10-2v14c-3-1-7-1-10 2"/></svg></span>
+            <span><strong>Kitobxona AI</strong><small>Китобхонаи донишгоҳ</small></span>
+        </a>
+        <h1>Ворид шудан ба низом</h1>
+        <p class="login-subtitle">Бо ҳисоби донишгоҳии худ ворид шавед.</p>
+        <form id="login-form">
+            <label for="username">Логин ё почтаи электронӣ</label>
+            <input id="username" name="username" autocomplete="username" maxlength="255" required autofocus placeholder="Логини донишгоҳро ворид кунед">
+            <label for="password">Рамз</label>
+            <input id="password" name="password" type="password" autocomplete="current-password" maxlength="72" required placeholder="Рамзро ворид кунед">
+            <button class="login-submit" id="submit-button" type="submit">Ворид шудан</button>
+            <p class="login-message" id="message" role="status" aria-live="polite"></p>
+        </form>
+        <p class="institution-note">Танҳо барои ҳисобҳои донишгоҳӣ</p>
+    </main>
+    <script src="{{ url_for('static', path='js/pages/login.js') }}?v=20261216.1"></script>
+</body>
+</html>

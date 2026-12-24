@@ -56,20 +56,29 @@ async def embed_texts(texts: list[str]) -> list[list[float]]:
 async def generate_answer(
     messages: list[dict[str, str]],
     temperature: float = 0.2,
+    response_format: str | dict | None = None,
+    num_predict: int | None = None,
+    model: str | None = None,
 ) -> str:
     """Ollama chat API orqali javob oladi."""
     async with httpx.AsyncClient(
         base_url=OLLAMA_BASE_URL,
         timeout=httpx.Timeout(300.0, connect=10.0),
     ) as client:
+        payload = {
+            "model": model or LLM_MODEL,
+            "messages": messages,
+            "stream": False,
+            "options": {
+                "temperature": temperature,
+                **({"num_predict": num_predict} if num_predict is not None else {}),
+            },
+        }
+        if response_format is not None:
+            payload["format"] = response_format
         response = await client.post(
             "/api/chat",
-            json={
-                "model": LLM_MODEL,
-                "messages": messages,
-                "stream": False,
-                "options": {"temperature": temperature},
-            },
+            json=payload,
         )
         response.raise_for_status()
         data = response.json()

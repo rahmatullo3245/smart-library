@@ -1,8 +1,9 @@
 import uuid
 from datetime import datetime
-from sqlalchemy import Column, BigInteger, String, Boolean, DateTime, Text, Integer, ForeignKey
+from sqlalchemy import Column, BigInteger, String, Boolean, DateTime, Text, Integer, ForeignKey, Index
 from sqlalchemy.orm import relationship
 from sqlalchemy.dialects.postgresql import UUID
+from sqlalchemy.dialects.postgresql import JSONB
 from src.db.postgres import Base
 from pgvector.sqlalchemy import Vector
 
@@ -10,7 +11,9 @@ from pgvector.sqlalchemy import Vector
 class User(Base):
     __tablename__ = "users"
 
-    id = Column(BigInteger, primary_key=True, index=True)  # Laravel SSO UID
+    id = Column(BigInteger, primary_key=True, index=True, autoincrement=True)
+    username = Column(String(100), nullable=True, unique=True, index=True)
+    password_hash = Column(String(255), nullable=True)
     fullname = Column(String(255), nullable=False)
     role = Column(String(50), default="student")
     is_active = Column(Boolean, default=True)
@@ -26,9 +29,15 @@ class ChatSession(Base):
 
     id = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
     user_id = Column(BigInteger, ForeignKey("users.id", ondelete="CASCADE"), nullable=False)
+    feature = Column(String(30), nullable=False, default="chat", server_default="chat")
+    context_session_id = Column(UUID(as_uuid=True), ForeignKey("chat_sessions.id", ondelete="SET NULL"), nullable=True)
     title = Column(String(255), default="Yangi suhbat")
     created_at = Column(DateTime, default=datetime.utcnow)
     updated_at = Column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
+
+    __table_args__ = (
+        Index("ix_chat_sessions_user_feature_updated", "user_id", "feature", "updated_at"),
+    )
 
     user = relationship("User", back_populates="chat_sessions")
     messages = relationship("ChatMessage", back_populates="session", cascade="all, delete-orphan")
@@ -41,6 +50,7 @@ class ChatMessage(Base):
     session_id = Column(UUID(as_uuid=True), ForeignKey("chat_sessions.id", ondelete="CASCADE"), nullable=False)
     role = Column(String(20), nullable=False)  # "user", "assistant", "system"
     content = Column(Text, nullable=False)
+    payload = Column(JSONB, nullable=True)
     tokens_used = Column(Integer, nullable=True)
     created_at = Column(DateTime, default=datetime.utcnow)
 
@@ -56,6 +66,7 @@ class Book(Base):
     language_id = Column(Integer, nullable=True)             # 1=tojik, 2=rus
     source_id = Column(BigInteger, nullable=True, unique=True)  # Laravel books.id
     file_path = Column(String(500), nullable=False)
+    content_hash = Column(String(64), nullable=True, index=True)
     file_type = Column(String(20), nullable=False)           # pdf, docx, djvu
     total_pages = Column(Integer, nullable=True)             # qo'shildi
     total_chunks = Column(Integer, nullable=True)            # qo'shildi
@@ -86,6 +97,20 @@ class BookChunk(Base):
     created_at = Column(DateTime, default=datetime.utcnow)
 
     book = relationship("Book", back_populates="chunks")
+
+
+class QuizAttempt(Base):
+    __tablename__ = "quiz_attempts"
+
+    id = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    user_id = Column(BigInteger, ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True)
+    book_id = Column(BigInteger, ForeignKey("books.id", ondelete="CASCADE"), nullable=False, index=True)
+    questions = Column(JSONB, nullable=False)
+    user_answers = Column(JSONB, nullable=True)
+    score = Column(Integer, nullable=True)
+    status = Column(String(30), nullable=False, default="in_progress")
+    created_at = Column(DateTime, default=datetime.utcnow, nullable=False)
+    completed_at = Column(DateTime, nullable=True)
 
 class AdminUser(Base):
     __tablename__ = "admin_users"
