@@ -30,3 +30,13 @@ Thumbs.db
 
 # Large books folder (9 GB)
 selected_books/
+
+# Local-only environment template, book scripts, and generated catalog reports
+.env.example
+analyze.py
+check_books.py
+ingest_books.py
+refresh_book_metadata.py
+books_inventory.json
+book_title_rename_report.csv
+language_literature_100_candidates.csv
