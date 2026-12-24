@@ -37,6 +37,7 @@ analyze.py
 check_books.py
 ingest_books.py
 refresh_book_metadata.py
+src/services/book_metadata.py
 books_inventory.json
 book_title_rename_report.csv
 language_literature_100_candidates.csv
